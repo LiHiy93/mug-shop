@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/admin/mugs">Админка кружек</a>
+                <form class="inline-form" action="/logout" method="post">
+                    <button class="btn btn-secondary" type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
+
+        {{if .Users}}
+        <div class="list-block">
+            {{range .Users}}
+            <div class="card">
+                <h3><a href="/admin/users/{{.ID}}">{{.Login}}</a></h3>
+
+                <div class="meta">
+                    <div>Роль: {{.Role}}</div>
+                    <div>Дата регистрации: {{.CreatedAt}}</div>
+                    <div>Последняя активность: {{if .LastActivityAt}}{{.LastActivityAt}}{{else}}—{{end}}</div>
+                    <div>Последний подтверждённый заказ: {{if .LastOrderAt}}{{.LastOrderAt}}{{else}}—{{end}}</div>
+                    <div>Кружек в корзине: {{.CartCount}}</div>
+                    <div>Подтверждённых заказов: {{.OrdersCount}}</div>
+                </div>
+
+                <p>
+                    Статус:
+                    {{if gt .OrdersCount 0}}
+                    <span class="status">Есть заказы</span>
+                    {{else if gt .CartCount 0}}
+                    <span class="status">Есть корзина</span>
+                    {{else}}
+                    <span class="status">Без заказа</span>
+                    {{end}}
+                </p>
+
+                <div class="actions">
+                    <a class="btn" href="/admin/users/{{.ID}}">Открыть профиль</a>
+                </div>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">Пользователей пока нет.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

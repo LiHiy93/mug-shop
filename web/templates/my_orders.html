@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/cart">Корзина</a>
+            </div>
+        </div>
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        {{if .Orders}}
+        <div class="list-block">
+            {{range .Orders}}
+            <div class="card">
+                <h2>Заказ №{{.ID}}</h2>
+                <div class="meta">
+                    <div>Статус: <span class="status">{{.Status}}</span></div>
+                    <div>Подтверждён: {{.ConfirmedAt}}</div>
+                </div>
+
+                {{if .Items}}
+                <div class="order-items">
+                    {{range .Items}}
+                    <div class="order-item">
+                        <strong>{{.TitleSnapshot}}</strong><br>
+                        Цена: {{.PriceSnapshot}}<br>
+                        Количество: {{.Quantity}}
+                    </div>
+                    {{end}}
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">У вас пока нет подтверждённых заказов.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

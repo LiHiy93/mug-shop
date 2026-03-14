@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/admin/users">Админка пользователей</a>
+                <form class="inline-form" action="/logout" method="post">
+                    <button class="btn btn-secondary" type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
+
+        {{if .Error}}
+        <div class="flash flash-error">{{.Error}}</div>
+        {{end}}
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        <h2 class="section-title">Добавить кружку</h2>
+
+        <div class="form-card">
+            <form action="/admin/mugs" method="post" enctype="multipart/form-data">
+                <div class="field">
+                    <label for="title">Название</label>
+                    <input type="text" id="title" name="title" value="{{.FormTitle}}" required>
+                </div>
+
+                <div class="field">
+                    <label for="price">Цена</label>
+                    <input type="text" id="price" name="price" value="{{.FormPrice}}" required>
+                </div>
+
+                <div class="field">
+                    <label for="description">Описание</label>
+                    <textarea id="description" name="description">{{.FormDescription}}</textarea>
+                </div>
+
+                <div class="field">
+                    <label for="images">Фото кружки</label>
+                    <input type="file" id="images" name="images" accept=".jpg,.jpeg,.png,.webp" multiple>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" type="submit">Добавить кружку</button>
+                </div>
+            </form>
+        </div>
+
+        <h2 class="section-title">Список кружек</h2>
+
+        {{if .Mugs}}
+        <div class="list-block">
+            {{range .Mugs}}
+            <div class="card">
+                <h3>{{.Title}}</h3>
+
+                <div class="meta">
+                    <div>ID: {{.ID}}</div>
+                    <div>Цена: {{.Price}}</div>
+                    <div>Статус: {{if .IsActive}}активна{{else}}скрыта{{end}}</div>
+                </div>
+
+                <p class="muted">{{.Description}}</p>
+
+                {{if .ImagePath}}
+                <img class="image-preview" src="{{.ImagePath}}" alt="{{.Title}}">
+                {{end}}
+
+                <div class="actions">
+                    <a class="btn" href="/admin/mugs/edit?id={{.ID}}">Редактировать</a>
+
+                    {{if .IsActive}}
+                    <form class="inline-form" action="/admin/mugs/toggle-active" method="post">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <input type="hidden" name="new_active" value="0">
+                        <button class="btn btn-danger" type="submit">Скрыть с сайта</button>
+                    </form>
+                    {{else}}
+                    <form class="inline-form" action="/admin/mugs/toggle-active" method="post">
+                        <input type="hidden" name="id" value="{{.ID}}">
+                        <input type="hidden" name="new_active" value="1">
+                        <button class="btn btn-secondary" type="submit">Показать на сайте</button>
+                    </form>
+                    {{end}}
+                </div>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">Кружек пока нет.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

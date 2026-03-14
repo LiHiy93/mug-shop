@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                {{if .CurrentUser}}
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+                {{else}}
+                <p class="user-line">Добро пожаловать в магазин кружек.</p>
+                {{end}}
+            </div>
+
+            <div class="nav">
+                {{if .CurrentUser}}
+                <a href="/cart">Корзина</a>
+                <a href="/my-orders">Мои заказы</a>
+
+                {{if eq .CurrentUser.Role "admin"}}
+                <a href="/admin/users">Админка пользователей</a>
+                <a href="/admin/mugs">Админка кружек</a>
+                {{end}}
+
+                <form class="inline-form" action="/logout" method="post">
+                    <button class="btn btn-secondary" type="submit">Выйти</button>
+                </form>
+                {{else}}
+                <a href="/register">Регистрация</a>
+                <a href="/login">Вход</a>
+                {{end}}
+            </div>
+        </div>
+
+        <h2 class="section-title">Каталог кружек</h2>
+
+        {{if .Mugs}}
+        <div class="cards">
+            {{range .Mugs}}
+            <div class="card">
+                {{if .ImagePath}}
+                <img class="card-image" src="{{.ImagePath}}" alt="{{.Title}}">
+                {{end}}
+
+                <h3>{{.Title}}</h3>
+                <p class="price">{{.Price}}</p>
+                <p class="muted">{{.Description}}</p>
+
+                <div class="actions">
+                    <a class="btn" href="/mugs/{{.ID}}">Открыть кружку</a>
+                </div>
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">Пока кружек нет. Скоро добавим их через админку.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

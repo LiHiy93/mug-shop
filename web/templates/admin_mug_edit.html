@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/admin/mugs">К списку кружек</a>
+                <form class="inline-form" action="/logout" method="post">
+                    <button class="btn btn-secondary" type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
+
+        {{if .Error}}
+        <div class="flash flash-error">{{.Error}}</div>
+        {{end}}
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        <div class="form-card">
+            <p><strong>ID кружки:</strong> {{.Mug.ID}}</p>
+            <p><strong>Текущий статус:</strong> {{if .Mug.IsActive}}активна{{else}}скрыта{{end}}</p>
+
+            {{if .Mug.Images}}
+            <p><strong>Текущие фото:</strong></p>
+            <div class="cards">
+                {{range .Mug.Images}}
+                <div class="card">
+                    <img class="image-preview" src="{{.ImagePath}}" alt="Фото кружки">
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+
+            <form action="/admin/mugs/edit?id={{.Mug.ID}}" method="post" enctype="multipart/form-data">
+                <div class="field">
+                    <label for="title">Название</label>
+                    <input type="text" id="title" name="title" value="{{.FormTitle}}" required>
+                </div>
+
+                <div class="field">
+                    <label for="price">Цена</label>
+                    <input type="text" id="price" name="price" value="{{.FormPrice}}" required>
+                </div>
+
+                <div class="field">
+                    <label for="description">Описание</label>
+                    <textarea id="description" name="description">{{.FormDescription}}</textarea>
+                </div>
+
+                <div class="field">
+                    <label for="images">Добавить ещё фото</label>
+                    <input type="file" id="images" name="images" accept=".jpg,.jpeg,.png,.webp" multiple>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" type="submit">Сохранить изменения</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

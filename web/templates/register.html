@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Создай аккаунт, чтобы заказывать кружки.</p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/login">Уже есть аккаунт</a>
+            </div>
+        </div>
+
+        {{if .Error}}
+        <div class="flash flash-error">{{.Error}}</div>
+        {{end}}
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        <div class="form-card">
+            <form action="/register" method="post">
+                <div class="field">
+                    <label for="login">Логин</label>
+                    <input type="text" id="login" name="login" value="{{.Login}}" required>
+                </div>
+
+                <div class="field">
+                    <label for="password">Пароль</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+
+                <div class="actions">
+                    <button class="btn" type="submit">Зарегистрироваться</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

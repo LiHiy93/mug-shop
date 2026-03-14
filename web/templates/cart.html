@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/my-orders">Мои заказы</a>
+            </div>
+        </div>
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        {{if .Error}}
+        <div class="flash flash-error">{{.Error}}</div>
+        {{end}}
+
+        {{if .Items}}
+        <div class="list-block">
+            {{range .Items}}
+            <div class="item-row">
+                <h3>{{.MugTitle}}</h3>
+                <div class="meta">
+                    <div>Цена за штуку: {{.MugPrice}}</div>
+                    <div>Количество: {{.Quantity}}</div>
+                    <div>Сумма: {{.MugPrice}} x {{.Quantity}}</div>
+                </div>
+
+                <form class="inline-form" action="/cart/remove" method="post">
+                    <input type="hidden" name="item_id" value="{{.ID}}">
+                    <button class="btn btn-danger" type="submit">Удалить из корзины</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+
+        <div class="total-box">
+            <h2>Итого: {{.Total}}</h2>
+
+            <form class="inline-form" action="/cart/confirm" method="post">
+                <button class="btn" type="submit">Подтвердить заказ</button>
+            </form>
+        </div>
+        {{else}}
+        <div class="empty-state">Корзина пока пустая.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

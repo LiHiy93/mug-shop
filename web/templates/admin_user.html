@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Title}}</h1>
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                <a href="/admin/users">К списку пользователей</a>
+                <a href="/admin/mugs">К кружкам</a>
+                <form class="inline-form" action="/logout" method="post">
+                    <button class="btn btn-secondary" type="submit">Выйти</button>
+                </form>
+            </div>
+        </div>
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        {{if .Error}}
+        <div class="flash flash-error">{{.Error}}</div>
+        {{end}}
+
+        <div class="card">
+            <h2>Пользователь</h2>
+            <div class="meta">
+                <div>ID: {{.User.ID}}</div>
+                <div>Логин: {{.User.Login}}</div>
+                <div>Роль: {{.User.Role}}</div>
+                <div>Дата регистрации: {{.User.CreatedAt}}</div>
+            </div>
+        </div>
+
+        <h2 class="section-title">Текущая корзина</h2>
+        {{if .CartItems}}
+        <div class="list-block">
+            {{range .CartItems}}
+            <div class="item-row">
+                <strong>{{.MugTitle}}</strong><br>
+                Цена: {{.MugPrice}}<br>
+                Количество: {{.Quantity}}<br>
+                Описание: {{.MugDescription}}
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">Корзина пустая.</div>
+        {{end}}
+
+        <h2 class="section-title">Подтверждённые заказы</h2>
+        {{if .Orders}}
+        <div class="list-block">
+            {{range .Orders}}
+            <div class="card">
+                <h3>Заказ №{{.ID}}</h3>
+
+                <div class="meta">
+                    <div>Текущий статус: <span class="status">{{.Status}}</span></div>
+                    <div>Подтверждён: {{.ConfirmedAt}}</div>
+                </div>
+
+                <form action="/admin/orders/status" method="post">
+                    <input type="hidden" name="order_id" value="{{.ID}}">
+                    <input type="hidden" name="user_id" value="{{$.User.ID}}">
+
+                    <div class="field">
+                        <label for="status_{{.ID}}">Новый статус</label>
+                        <select id="status_{{.ID}}" name="status">
+                            <option value="new">new</option>
+                            <option value="in_progress">in_progress</option>
+                            <option value="ready">ready</option>
+                            <option value="done">done</option>
+                            <option value="cancelled">cancelled</option>
+                        </select>
+                    </div>
+
+                    <div class="actions">
+                        <button class="btn" type="submit">Обновить статус</button>
+                    </div>
+                </form>
+
+                {{if .Items}}
+                <div class="order-items">
+                    {{range .Items}}
+                    <div class="order-item">
+                        <strong>{{.TitleSnapshot}}</strong><br>
+                        Цена: {{.PriceSnapshot}}<br>
+                        Количество: {{.Quantity}}
+                    </div>
+                    {{end}}
+                </div>
+                {{end}}
+            </div>
+            {{end}}
+        </div>
+        {{else}}
+        <div class="empty-state">Подтверждённых заказов нет.</div>
+        {{end}}
+    </div>
+</body>
+
+</html>

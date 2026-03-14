@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{.Title}}</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <div class="page">
+        <div class="topbar">
+            <div>
+                <h1>{{.Mug.Title}}</h1>
+                {{if .CurrentUser}}
+                <p class="user-line">Вы вошли как: <strong>{{.CurrentUser.Login}}</strong></p>
+                {{else}}
+                <p class="user-line">Войди, чтобы добавить кружку в корзину.</p>
+                {{end}}
+            </div>
+
+            <div class="nav">
+                <a href="/">На главную</a>
+                {{if .CurrentUser}}
+                <a href="/cart">Корзина</a>
+                {{else}}
+                <a href="/login">Войти</a>
+                {{end}}
+            </div>
+        </div>
+
+        {{if .Success}}
+        <div class="flash flash-success">{{.Success}}</div>
+        {{end}}
+
+        <div class="card">
+            {{if .Mug.Images}}
+            <div class="cards">
+                {{range .Mug.Images}}
+                <div class="card">
+                    <img class="image-preview" src="{{.ImagePath}}" alt="{{$.Mug.Title}}">
+                </div>
+                {{end}}
+            </div>
+            {{else if .Mug.ImagePath}}
+            <img class="image-preview" src="{{.Mug.ImagePath}}" alt="{{.Mug.Title}}">
+            {{end}}
+
+            <p class="price">{{.Mug.Price}}</p>
+            <p class="muted">{{.Mug.Description}}</p>
+
+            {{if .CurrentUser}}
+            <div class="actions">
+                <form class="inline-form" action="/cart/add" method="post">
+                    <input type="hidden" name="mug_id" value="{{.Mug.ID}}">
+                    <button class="btn" type="submit">Добавить в корзину</button>
+                </form>
+            </div>
+            {{end}}
+        </div>
+    </div>
+</body>
+
+</html>
